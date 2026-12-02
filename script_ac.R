@@ -96,7 +96,7 @@ for (i in 1:nrow(stations)) {
 }
 
 # Visualisation ################################################################
-carte_quality <-ggmap(fond) +
+carte1 <-ggmap(fond) +
   geom_point(data = stations,
              alpha=0.5,
              aes(LONGITUDE,LATITUDE),
@@ -105,12 +105,12 @@ carte_quality <-ggmap(fond) +
              alpha=0.5,
              aes(plant_lon,plant_lat),
              color = "darkolivegreen3")
-carte_quality
+carte1
 ggsave('./output/qualite_eau_2km_2ans_buffer.pdf',
-       carte_quality,width=6,height=3)
+       carte1,width=6,height=3)
 
 checkup_plant_station_proxi <- stations |> drop_na(plant_lat, plant_lon)
-carte_quality <-ggmap(fond) +
+carte2 <-ggmap(fond) +
   geom_point(data = checkup_plant_station_proxi,
              alpha=0.5,
              aes(LONGITUDE,LATITUDE),
@@ -120,33 +120,28 @@ carte_quality <-ggmap(fond) +
              aes(plant_lon,plant_lat),
              color = "darkolivegreen3")
 
-carte_quality
+carte2
 ggsave('./output/visualisation_distance_plant_station.pdf',
-       carte_quality,width=6,height=3)
+       carte2,width=6,height=3)
 
 print(sum(stations$plant_observed))
 print(sum(!stations$plant_observed))
 
-graph <- ggplot(data = stations) +
+graph1 <- ggplot(data = stations) +
   geom_boxplot(mapping = aes(x = plant_observed, y = IQBP_MOY))+
   theme_bw()
-graph
+graph1
 
 test_anova <- aov(IQBP_MOY ~ plant_observed, data = stations)
 summary(test_anova) # p-value = 1.17e-08  
 
 ggsave('./output/graph_IQBP.pdf',
-       graph,width=6,height=5)
-
+       graph1,width=6,height=5)
 
 citation("ggmap")
 citation("tidyverse")
 citation("dplyr")
-
-
-
-
-
+citation("geosphere")
 
 ################################################################################
 # Vestige veille méthode à retirer                                             #
