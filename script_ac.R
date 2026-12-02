@@ -58,6 +58,28 @@ fond <- get_stadiamap(bbox=polygone, zoom=6,
                       maptype="stamen_toner_lite")
 ggmap(fond)
 
+
+carte_all_data_station <-ggmap(fond) +
+  geom_point(data = stations,
+             alpha=0.5,
+             aes(LONGITUDE,LATITUDE),
+             color = "cadetblue1")
+carte_all_data_station
+ggsave('./output/carte_ensemble_station_eau.pdf',
+       carte_all_data_station,width=6,height=3)
+
+carte_all_data_grenouillette <-ggmap(fond) +
+  geom_point(data = don_grenouillette,
+             alpha=0.5,
+             aes(decimalLongitude,decimalLatitude),
+             color = "darkolivegreen3")
+carte_all_data_grenouillette
+
+ggsave('./output/carte_ensemble_grenouillette.pdf',
+       carte_all_data_grenouillette,width=6,height=3)
+
+
+
 # prepare new df for result ####################################################
 stations <- don_stations |> 
   mutate(plant_observed = FALSE, plant_lat =NA ,plant_lon= NA)
@@ -123,8 +145,8 @@ carte2 <-ggmap(fond) +
              alpha=0.5,
              aes(plant_lon,plant_lat),
              color = "darkolivegreen3")
-
 carte2
+
 ggsave('./output/visualisation_distance_plant_station.pdf',
        carte2,width=6,height=3)
 
